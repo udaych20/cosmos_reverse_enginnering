@@ -1,0 +1,19 @@
+{
+  "shop": [
+    {
+      "container": "customers",
+      "partition_key": {"paths": ["/customerId"]},
+      "documents": [
+        {"id": "c1", "customerId": "C-001", "name": "Ada", "address": {"city": "London"}}
+      ]
+    },
+    {
+      "container": "orders",
+      "partition_key": {"paths": ["/customerId"]},
+      "documents": [
+        {"id": "o1", "customerId": "C-001", "total": 42.5, "items": [{"sku": "A1", "qty": 2}]}
+      ]
+    }
+  ]
+}
+

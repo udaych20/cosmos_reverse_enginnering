@@ -1,0 +1,5 @@
+azure-cosmos>=4.8.0
+azure-identity>=1.17.0
+pandas>=2.0
+PyYAML>=6.0
+tabulate>=0.9

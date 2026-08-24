@@ -1,0 +1,6 @@
+cosmos:
+  endpoint: "${COSMOS_ENDPOINT}"
+sampling:
+  per_container: 500
+output:
+  dir: output
