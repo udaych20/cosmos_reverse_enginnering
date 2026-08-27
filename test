@@ -1,0 +1,30 @@
+function filterRequestTypeDock(program){
+    var select = $(document.currentScript.previousElementSibling);
+    var options = select.find('option');
+    var toRemove = [];
+
+    for (var i = 0; i < options.length; i++) {
+        if (i > 0 && !isValidDeptRepOption(program, options[i].value)){
+            toRemove.push(i-toRemove.length);
+        }
+    }
+
+    if (toRemove.length == options.length - 1){
+        var option = document.createElement("option");
+        option.value = option.text = ' ';
+        select.find('option').remove().end().append(option);
+    } else {
+        for (var i = 0; i < toRemove.length; i++) {
+            select[0].remove(toRemove[i]);
+        }
+    }
+}
+
+var sebtHiddenCodes = ["CNT", "WDW", "DNS", "HGF", "CAP"];
+
+function isValidDeptRepOption(program, optionValue){
+    if (program == "SEBT"){
+        return sebtHiddenCodes.indexOf(optionValue) === -1;
+    }
+    return true;
+}
